@@ -1,6 +1,7 @@
-'use client'
-import { useState } from "react";
+'use client';
+import { useState, useEffect } from "react";
 import BookCard from "@/components/BookCard";
+import BookForm from "@/components/BookForm";
 
 const categories = [
   { key: "all", label: "전체" },
@@ -10,10 +11,29 @@ const categories = [
   { key: "시", label: "시" },
 ];
 
+const STORAGE_KEY = "my-bookshelf";
+
 export default function BookShelf({ books }) {
-  const [bookList, setBookList] = useState(books);
+  const [bookList, setBookList] = useState(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : books;
+  });
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("all");
+
+  const readBooks = bookList.filter((book) => book.isRead);
+  const totalCount = bookList.length;
+  const readCount = readBooks.length;
+  const percentRead =
+    totalCount === 0 ? 0 : Math.round((readCount / totalCount) * 100);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookList));
+  }, [bookList]);
+
+  useEffect(() => {
+    document.title = `(${readCount}/${totalCount}) 나의 책장`;
+  }, [readCount, totalCount]);
 
   function handleToggleRead(id) {
     setBookList(
@@ -23,8 +43,21 @@ export default function BookShelf({ books }) {
     );
   }
 
-  const readBooks = bookList.filter((book) => book.isRead);
-  const percentRead = Math.round((readBooks.length / bookList.length) * 100);
+  function handleChangeRating(id, rating) {
+    setBookList(
+      bookList.map((book) =>
+        book.id === id ? { ...book, rating } : book
+      )
+    );
+  }
+
+  function handleAddBook(newBook) {
+    setBookList([newBook, ...bookList]);
+  }
+
+  function handleDeleteBook(id) {
+    setBookList(bookList.filter((book) => book.id !== id));
+  }
 
   const filtered = bookList
     .filter((book) => category === "all" || book.category === category)
@@ -33,13 +66,15 @@ export default function BookShelf({ books }) {
   return (
     <>
       <div className="stats">
-        <div className="stat">전체 <b>{bookList.length}</b>권</div>
-        <div className="stat">읽은 책 <b>{readBooks.length}</b>권</div>
+        <div className="stat">전체 <b>{totalCount}</b>권</div>
+        <div className="stat">읽은 책 <b>{readCount}</b>권</div>
         <div className="stat">독서 진행률 <b>{percentRead}</b>%</div>
       </div>
       <div className="bar">
         <div style={{ width: `${percentRead}%` }} />
       </div>
+
+      <BookForm onAdd={handleAddBook} />
 
       <input
         className="search"
@@ -75,7 +110,9 @@ export default function BookShelf({ books }) {
             <BookCard
               key={book.id}
               {...book}
-              onToggle={() => handleToggleRead(book.id)}
+              onToggleRead={() => handleToggleRead(book.id)}
+              onChangeRating={(rating) => handleChangeRating(book.id, rating)}
+              onDelete={() => handleDeleteBook(book.id)}
             />
           ))}
         </div>

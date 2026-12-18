@@ -45,3 +45,63 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
 .tab { padding: 6px 14px; border: 1px solid #d6cfc4; border-radius: 999px; background: #fff; }
 .tab.active { background: #222; color: #fff; border-color: #222; }
+
+.rating-group { display: flex; gap: 2px; margin: 0 0 8px; }
+.star-btn {
+  border: 0; background: none; padding: 0;
+  font-size: 18px; color: #f59e0b; line-height: 1;
+}
+
+.delete-btn {
+  padding: 6px 10px; border: 1px solid #fecaca; border-radius: 8px;
+  background: #fff; color: #dc2626; font-size: 13px; font-weight: 600;
+}
+
+.book-form {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 16px; padding: 12px;
+  background: #fff; border: 1px solid #e5e0d8; border-radius: 12px;
+}
+.book-form input,
+.book-form select {
+  flex: 1; min-width: 120px; padding: 8px 10px;
+  border: 1px solid #d6cfc4; border-radius: 8px; font-size: 14px;
+}
+.book-form button {
+  padding: 8px 16px; border: 0; border-radius: 8px;
+  background: #222; color: #fff; font-weight: 700;
+}
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 720px; margin: 0 auto; padding: 14px 16px;
+  border-bottom: 1px solid #e5e0d8;
+}
+.site-header a { color: #222; text-decoration: none; }
+.site-header .logo { font-size: 20px; font-weight: 800; }
+.site-header nav { display: flex; gap: 16px; }
+.site-header nav a:hover { color: #b45309; }
+
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.isCustom {
+  display: inline-block; font-size: 11px; padding: 2px 8px; margin-left: 6px;
+  border-radius: 999px; background: #2563eb; color: #fff;
+}
+
+.back { color: #b45309; text-decoration: none; font-weight: 700; }
+.detail {
+  background: #fff; border: 1px solid #e5e0d8; border-radius: 16px;
+  padding: 28px; margin-top: 16px; text-align: center;
+}
+.detail-category {
+  display: inline-block; font-size: 12px; padding: 3px 10px;
+  border-radius: 999px; background: #f3f0ea; color: #555;
+}
+.detail h1 { margin: 10px 0 6px; }
+.detail .desc { margin-top: 16px; color: #444; line-height: 1.6; }
+.loading { text-align: center; padding: 60px 0; color: #b45309; font-weight: 700; }
+.retry-btn {
+  margin-top: 12px; padding: 8px 16px; border: 0; border-radius: 8px;
+  background: #b45309; color: #fff; font-weight: 700;
+}

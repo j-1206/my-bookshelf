@@ -1,12 +1,13 @@
-import books from "@/data/books";
-import BookShelf from "@/components/BookShelf";
+import { getBooks } from "@/lib/books";
+import BookShelfNoSSR from "@/components/BookShelfNoSSR";
 
-export default function Home() {
+export default async function Home() {
+  const books = await getBooks();
 
   return (
     <main>
-      <h1>📚 나의 책장</h1>
-      <BookShelf books={books} />
+      <h1>책 목록</h1>
+      <BookShelfNoSSR books={books} />
     </main>
   );
 }
